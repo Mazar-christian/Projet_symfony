@@ -1,0 +1,59 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Configuration de l'Établissement{% endblock %}
+
+{% block body %}
+<div class="flex flex-wrap">
+    
+    <div class="w-full p-6">
+        <div class="bg-gradient-to-b from-purple-200 to-purple-100 border-b-4 border-purple-600 rounded-lg shadow-xl p-5">
+            <div class="flex flex-row items-center">
+                <div class="flex-shrink pr-4">
+                    <div class="rounded-full p-5 bg-purple-600"><i class="fas fa-university fa-2x fa-inverse"></i></div>
+                </div>
+                <div class="flex-1 text-right md:text-left">
+                    <h2 class="font-bold uppercase text-gray-600">Configuration</h2>
+                    <p class="font-bold text-3xl">Informations de l'Établissement</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="w-full lg:w-2/3 p-6">
+        <div class="bg-white border-transparent rounded-lg shadow-xl">
+            <div class="bg-gradient-to-b from-gray-300 to-gray-100 uppercase text-gray-800 border-b-2 border-gray-300 rounded-tl-lg rounded-tr-lg p-2">
+                <h2 class="font-bold uppercase text-gray-600 p-2">Détails Généraux</h2>
+            </div>
+            <div class="p-5">
+                <form action="#" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Nom de l'école</label>
+                        <input type="text" value="Schoolprepar Academy" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Code Établissement</label>
+                        <input type="text" value="SPA-2026" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Adresse</label>
+                        <input type="text" value="123 Rue de l'Éducation, Lomé, Togo" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Email de contact</label>
+                        <input type="email" value="contact@schoolprepar.tg" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 text-sm font-bold mb-2">Téléphone</label>
+                        <input type="text" value="+228 90 00 00 00" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 focus:outline-none">
+                    </div>
+                    <div class="md:col-span-2 text-right mt-4">
+                        <button type="submit" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-2 px-6 rounded shadow-lg transition duration-200">
+                            Enregistrer les modifications
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    {% endblock %}

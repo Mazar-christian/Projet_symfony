@@ -1,0 +1,84 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>{% block title %}Courses | Education{% endblock %}</title>
+    <meta name="description" content="">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <link rel="shortcut icon" type="image/x-icon" href="{{ asset('assets/front/assets/img/favicon.ico') }}">
+
+    <link rel="stylesheet" href="{{ asset('assets/front/assets/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/front/assets/css/owl.carousel.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/front/assets/css/slicknav.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/front/assets/css/flaticon.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/front/assets/css/progressbar_barfiller.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/front/assets/css/gijgo.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/front/assets/css/animate.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/front/assets/css/animated-headline.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/front/assets/css/magnific-popup.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/front/assets/css/fontawesome-all.min.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/front/assets/css/themify-icons.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/front/assets/css/slick.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/front/assets/css/nice-select.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/front/assets/css/style.css') }}">
+    
+    {% block stylesheets %}{% endblock %}
+</head>
+
+<body>
+    <div id="preloader-active">
+        <div class="preloader d-flex align-items-center justify-content-center">
+            <div class="preloader-inner position-relative">
+                <div class="preloader-circle"></div>
+                <div class="preloader-img pere-text">
+                    <img src="{{ asset('assets/front/assets/img/logo/loder.png') }}" alt="">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# On inclut la Navigation #}
+    {% include 'front/partials/nav.html.twig' %}
+
+    <main>
+        {% block body %}{% endblock %}
+    </main>
+
+    {# LE FOOTER DOIT ÊTRE ICI (DANS LE BODY) #}
+    {% include 'front/partials/footer.html.twig' %}
+
+    <div id="back-top" >
+        <a title="Go to Top" href="#"> <i class="fas fa-level-up-alt"></i></a>
+    </div>
+
+    <script src="{{ asset('assets/front/assets/js/vendor/modernizr-3.5.0.min.js') }}"></script>
+    <script src="{{ asset('assets/front/assets/js/vendor/jquery-1.12.4.min.js') }}"></script>
+    <script src="{{ asset('assets/front/assets/js/popper.min.js') }}"></script>
+    <script src="{{ asset('assets/front/assets/js/bootstrap.min.js') }}"></script>
+    <script src="{{ asset('assets/front/assets/js/jquery.slicknav.min.js') }}"></script>
+    <script src="{{ asset('assets/front/assets/js/owl.carousel.min.js') }}"></script>
+    <script src="{{ asset('assets/front/assets/js/slick.min.js') }}"></script>
+    <script src="{{ asset('assets/front/assets/js/wow.min.js') }}"></script>
+    <script src="{{ asset('assets/front/assets/js/animated.headline.js') }}"></script>
+    <script src="{{ asset('assets/front/assets/js/jquery.magnific-popup.js') }}"></script>
+    <script src="{{ asset('assets/front/assets/js/gijgo.min.js') }}"></script>
+    <script src="{{ asset('assets/front/assets/js/jquery.nice-select.min.js') }}"></script>
+    <script src="{{ asset('assets/front/assets/js/jquery.sticky.js') }}"></script>
+    <script src="{{ asset('assets/front/assets/js/jquery.barfiller.js') }}"></script>
+    <script src="{{ asset('assets/front/assets/js/jquery.counterup.min.js') }}"></script>
+    <script src="{{ asset('assets/front/assets/js/waypoints.min.js') }}"></script>
+    <script src="{{ asset('assets/front/assets/js/jquery.countdown.min.js') }}"></script>
+    <script src="{{ asset('assets/front/assets/js/hover-direction-snake.min.js') }}"></script>
+    <script src="{{ asset('assets/front/assets/js/contact.js') }}"></script>
+    <script src="{{ asset('assets/front/assets/js/jquery.form.js') }}"></script>
+    <script src="{{ asset('assets/front/assets/js/jquery.validate.min.js') }}"></script>
+    <script src="{{ asset('assets/front/assets/js/mail-script.js') }}"></script>
+    <script src="{{ asset('assets/front/assets/js/jquery.ajaxchimp.min.js') }}"></script>
+    <script src="{{ asset('assets/front/assets/js/plugins.js') }}"></script>
+    <script src="{{ asset('assets/front/assets/js/main.js') }}"></script>
+
+    {% block javascripts %}{% endblock %}
+</body>
+</html>
