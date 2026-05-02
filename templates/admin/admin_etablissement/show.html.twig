@@ -1,0 +1,90 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Détails Établissement - Schoolprepar{% endblock %}
+
+{% block body %}
+<div class="main-content flex-1 bg-gray-100 mt-12 md:mt-2 pb-24 md:pb-5">
+    <div class="p-6">
+        
+        <!-- Barre d'actions supérieure -->
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+            <a href="{{ path('app_admin_etablissement_index') }}" class="inline-flex items-center text-sm font-semibold text-blue-900 hover:text-blue-700 transition">
+                <i class="fas fa-arrow-left mr-2"></i> Retour à la liste
+            </a>
+            
+            <div class="flex space-x-3">
+                <a href="{{ path('app_admin_etablissement_edit', {'id': etablissement.id}) }}" class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded-lg shadow transition flex items-center text-sm">
+                    <i class="fas fa-edit mr-2"></i> Modifier
+                </a>
+                <div class="transform scale-95">
+                    {{ include('admin/admin_etablissement/_delete_form.html.twig') }}
+                </div>
+            </div>
+        </div>
+
+        <!-- Fiche de détails de l'Établissement -->
+        <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-200">
+            
+            <!-- Header Instititionnel -->
+            <div class="bg-gray-800 p-8">
+                <div class="flex items-center">
+                    <div class="h-20 w-20 bg-blue-600 rounded-lg flex items-center justify-center border-4 border-gray-700 shadow-lg">
+                        <i class="fas fa-university text-white text-3xl"></i>
+                    </div>
+                    <div class="ml-6">
+                        <h2 class="text-white text-2xl font-extrabold tracking-tight">{{ etablissement.nom }}</h2>
+                        <span class="text-blue-400 text-[10px] font-black uppercase tracking-widest">
+                            Établissement Partenaire
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenu des informations -->
+            <div class="p-0">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-gray-100">
+                    
+                    {# Identifiant #}
+                    <div class="p-8">
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">ID Système</label>
+                        <p class="text-gray-800 font-mono font-bold text-lg">#{{ etablissement.id }}</p>
+                    </div>
+
+                    {# Nom de l'établissement #}
+                    <div class="p-8 lg:col-span-2">
+                        <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Dénomination Officielle</label>
+                        <p class="text-gray-800 font-bold text-lg uppercase">{{ etablissement.nom }}</p>
+                    </div>
+                </div>
+
+                {# Section Contacts stylisée #}
+                <div class="p-8 bg-gray-50 border-t border-gray-100">
+                    <label class="block text-[10px] font-black text-gray-400 uppercase tracking-widest mb-3 flex items-center">
+                        <i class="fas fa-address-book mr-2 text-blue-600"></i> Informations de contact
+                    </label>
+                    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                        {% if etablissement.contacts %}
+                            <p class="text-gray-700 font-medium leading-relaxed">
+                                {{ etablissement.contacts|nl2br }}
+                            </p>
+                        {% else %}
+                            <span class="text-gray-400 italic text-sm">Aucune coordonnée renseignée.</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="bg-gray-50 px-8 py-4 border-t border-gray-100 flex justify-between items-center">
+                <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Registre des Établissements</span>
+                <span class="text-[10px] font-black text-blue-900 uppercase opacity-30">Schoolprepar v1.0</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<style>
+    form { display: inline-block; margin: 0; }
+</style>
+{% endblock %}

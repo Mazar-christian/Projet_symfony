@@ -1,0 +1,87 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Liste des Filières - Schoolprepar{% endblock %}
+
+{% block body %}
+<div class="main-content flex-1 bg-gray-100 mt-12 md:mt-2 pb-24 md:pb-5">
+    <div class="p-6">
+        
+        <!-- En-tête de page -->
+        <div class="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
+            <div>
+                <h1 class="text-2xl font-extrabold text-gray-800 uppercase tracking-tight">Gestion des Filières</h1>
+                <p class="text-sm text-gray-500">Consultez et gérez les programmes académiques</p>
+            </div>
+            <a href="{{ path('app_admin_filiere_new') }}" class="bg-gray-900 hover:bg-blue-900 text-white font-bold py-3 px-6 rounded-xl shadow-lg transition-all transform hover:-translate-y-1 flex items-center">
+                <i class="fas fa-plus-circle mr-2 text-yellow-500"></i> Nouvelle Filière
+            </a>
+        </div>
+
+        <!-- Tableau des Filières -->
+        <div class="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-gray-800 text-white uppercase text-xs tracking-widest">
+                            <th class="px-6 py-4 font-bold">ID</th>
+                            <th class="px-6 py-4 font-bold">Intitulé de la Filière</th>
+                            <th class="px-6 py-4 font-bold">Description</th>
+                            <th class="px-6 py-4 font-bold text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                    {% for filiere in filieres %}
+                        <tr class="hover:bg-gray-50 transition-colors">
+                            <td class="px-6 py-4">
+                                <span class="bg-gray-100 text-gray-600 text-xs font-bold px-2.5 py-1 rounded-md border border-gray-200">
+                                    #{{ filiere.id }}
+                                </span>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex items-center">
+                                    <div class="h-8 w-8 bg-yellow-500/10 rounded-lg flex items-center justify-center mr-3">
+                                        <i class="fas fa-graduation-cap text-yellow-600 text-sm"></i>
+                                    </div>
+                                    <span class="font-bold text-gray-800 uppercase text-sm">{{ filiere.nom }}</span>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <p class="text-gray-500 text-sm truncate max-w-xs">
+                                    {{ filiere.description|default('Aucune description') }}
+                                </p>
+                            </td>
+                            <td class="px-6 py-4">
+                                <div class="flex justify-center space-x-2">
+                                    <a href="{{ path('app_admin_filiere_show', {'id': filiere.id}) }}" class="p-2 bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white rounded-lg transition-colors shadow-sm" title="Voir détails">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                    <a href="{{ path('app_admin_filiere_edit', {'id': filiere.id}) }}" class="p-2 bg-yellow-50 text-yellow-600 hover:bg-yellow-600 hover:text-white rounded-lg transition-colors shadow-sm" title="Modifier">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="4" class="px-6 py-12 text-center">
+                                <div class="flex flex-col items-center">
+                                    <i class="fas fa-folder-open text-gray-200 text-5xl mb-4"></i>
+                                    <p class="text-gray-400 font-medium">Aucune filière enregistrée pour le moment.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Footer du tableau -->
+            <div class="bg-gray-50 px-6 py-4 border-t border-gray-100 flex justify-between items-center">
+                <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Référentiel Schoolprepar</span>
+                <span class="text-[10px] font-black text-blue-900 uppercase opacity-40">Total : {{ filieres|length }} Filières</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

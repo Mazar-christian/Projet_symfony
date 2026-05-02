@@ -1,0 +1,21 @@
+{# templates/admin/partials/aside.html.twig #}
+<ul class="list-reset flex flex-row md:flex-col py-0 md:py-3 px-1 md:px-2 text-center md:text-left">
+    <li class="mr-3 flex-1">
+        <a href="{{ path('app_admin_filiere_index') }}" class="block py-1 md:py-3 pl-1 align-middle text-white no-underline hover:text-white border-b-2 border-gray-800 hover:border-pink-500">
+            <i class="fas fa-book pr-0 md:pr-3 text-pink-500"></i>
+            <span class="pb-1 md:pb-0 text-xs md:text-base text-gray-600 md:text-gray-400 block md:inline-block">Filières</span>
+        </a>
+    </li>
+    <li class="mr-3 flex-1">
+        <a href="{{ path('app_admin_etablissement_index') }}" class="block py-1 md:py-3 pl-1 align-middle text-white no-underline hover:text-white border-b-2 border-gray-800 hover:border-purple-500">
+            <i class="fa fa-university pr-0 md:pr-3 text-purple-500"></i>
+            <span class="pb-1 md:pb-0 text-xs md:text-base text-gray-600 md:text-gray-400 block md:inline-block">Établissements</span>
+        </a>
+    </li>
+    <li class="mr-3 flex-1">
+        <a href="{{ path('app_admin_utilisateur_index') }}" class="block py-1 md:py-3 pl-1 align-middle text-white no-underline hover:text-white border-b-2 border-gray-800 hover:border-blue-600">
+            <i class="fas fa-users pr-0 md:pr-3 text-blue-600"></i>
+            <span class="pb-1 md:pb-0 text-xs md:text-base text-gray-600 md:text-gray-400 block md:inline-block">Utilisateurs</span>
+        </a>
+    </li>
+</ul>
